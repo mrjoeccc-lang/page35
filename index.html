@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>부자들의 히든 처세술 & 나의 부자 그릇 테스트</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* [V8.4.3] Dark Noir Visual Style */
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #111; color: #eee; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        .container { max-width: 680px; width: 100%; padding: 20px; text-align: center; box-sizing: border-box; padding-bottom: 50px; position: relative; z-index: 10; }
+        
+        /* Typography */
+        h1 { font-size: 26px; color: #f1c40f; text-shadow: 0 0 15px rgba(241, 196, 15, 0.4); margin-bottom: 20px; letter-spacing: -1px; }
+        h2 { font-size: 20px; color: #fff; margin-bottom: 20px; border-left: 4px solid #f1c40f; padding-left: 15px; text-align: left; }
+        
+        /* Question & Button */
+        .question-box { background: #1e1e1e; padding: 30px 20px; border-radius: 12px; border: 1px solid #333; margin-bottom: 20px; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .question-box.active { display: block; animation: slideUp 0.5s ease-out; }
+        .question-text { font-size: 18px; font-weight: bold; margin-bottom: 30px; line-height: 1.4; color: #fff; }
+        
+        .btn { display: block; width: 100%; padding: 16px; margin: 12px 0; background: linear-gradient(135deg, #2c3e50, #000); border: 1px solid #444; color: #ccc; border-radius: 8px; cursor: pointer; transition: all 0.2s; font-size: 15px; text-align: left; padding-left: 20px; }
+        .btn:hover { background: #f1c40f; color: #000; border-color: #f1c40f; font-weight: bold; transform: translateX(5px); box-shadow: 0 0 15px rgba(241, 196, 15, 0.5); }
+        
+        /* Result Section */
+        .result-box { display: none; text-align: left; background: #1a1a1a; padding: 30px 20px; border: 1px solid #444; border-radius: 10px; box-shadow: 0 0 30px rgba(0,0,0,0.8); }
+        .result-type-title { font-size: 28px; color: #f1c40f; text-transform: uppercase; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.5px; line-height: 1.2; }
+        .result-tag { display: inline-block; background: #333; color: #fff; padding: 4px 8px; font-size: 11px; border-radius: 4px; margin-bottom: 25px; border: 1px solid #555; }
+        
+        /* Analysis Modules */
+        .analysis-module { margin-bottom: 25px; border-bottom: 1px dashed #333; padding-bottom: 20px; }
+        .module-header { color: #e74c3c; font-size: 13px; font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; letter-spacing: 1px; }
+        .module-header::before { content: '■'; margin-right: 8px; font-size: 8px; color: #f1c40f; }
+        .module-content { font-size: 14px; color: #bbb; line-height: 1.7; text-align: justify; }
+        
+        /* Chart */
+        .chart-wrapper { position: relative; height: 280px; width: 100%; margin: 20px 0 40px 0; }
+
+        /* Hidden Truth Box */
+        .hidden-truth { background: rgba(50, 0, 0, 0.6); border: 1px solid #e74c3c; padding: 20px; margin-top: 20px; border-radius: 8px; position: relative; overflow: hidden; }
+        .hidden-truth::before { content: "TOP SECRET"; position: absolute; top: 10px; right: 10px; color: #e74c3c; font-size: 10px; border: 1px solid #e74c3c; padding: 2px 5px; opacity: 0.7; }
+        .hidden-truth h3 { color: #ff6b6b; font-size: 16px; margin: 0 0 10px 0; }
+        .hidden-truth p { font-size: 13px; color: #ccc; margin: 0; }
+        .cta-link { display: block; text-align: center; margin-top: 15px; color: #f1c40f; text-decoration: none; font-weight: bold; border-bottom: 1px solid #f1c40f; padding-bottom: 5px; }
+
+        /* [Strict Ad Styles] */
+        .ad-wing-left { position: fixed; left: 10px; top: 50%; transform: translateY(-50%); z-index: 999; }
+        .ad-wing-right { position: fixed; right: 10px; top: 50%; transform: translateY(-50%); z-index: 999; }
+        
+        .ad-top-section { width: 100%; display: flex; justify-content: center; margin-bottom: 30px; border-bottom: 1px solid #333; padding-bottom: 10px; min-height: 140px; }
+        .ad-bottom-section { width: 100%; display: flex; justify-content: center; margin-top: 40px; border-top: 1px solid #333; padding-top: 20px; min-height: 140px; }
+
+        /* Mobile Optimization */
+        @media (max-width: 900px) {
+            .ad-wing-left, .ad-wing-right { display: none; } 
+            .container { padding: 15px; }
+            h1 { font-size: 22px; }
+        }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="ad-wing-right">
+        <iframe src="https://coupa.ng/cliIyb" width="120" height="240" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" browsingtopics></iframe>
+    </div>
+
+    <div class="ad-wing-left">
+        <iframe src="https://coupa.ng/cliIwh" width="120" height="240" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" browsingtopics></iframe>
+    </div>
+
+    <div class="container">
+        <h1>WEALTH MINDSET V8.4<br><span style="font-size:14px; color:#666; font-weight:normal;">부자들의 히든 처세술 & 그릇 테스트</span></h1>
+
+        <div class="ad-top-section">
+            <script src="https://ads-partners.coupang.com/g.js"></script>
+            <script>
+                new PartnersCoupang.G({"id":934700,"trackingCode":"AF6743075","subId":null,"template":"carousel","width":"680","height":"140"});
+            </script>
+        </div>
+
+        <div id="start-screen">
+            <p style="color:#ccc; line-height:1.6; margin-bottom:40px;">부자들이 자식에게만 은밀하게 가르치는<br>3가지 원칙과 당신의 일치율을 분석합니다.</p>
+            <button class="btn" style="text-align:center; background:#f1c40f; color:#000; font-weight:bold;" onclick="startTest()">시스템 접속 (START ANALYZING)</button>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div id="result-screen" class="result-box">
+            </div>
+
+        <div class="ad-bottom-section">
+            <script src="https://ads-partners.coupang.com/g.js"></script>
+            <script>
+                new PartnersCoupang.G({"id":934700,"trackingCode":"AF6743075","subId":null,"template":"carousel","width":"680","height":"140"});
+            </script>
+        </div>
+
+        <div class="footer" style="margin-top:20px; font-size:11px; color:#555;">
+            <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로,<br>이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "누군가 선을 넘는 무례한 행동을 했다. 당신의 즉각적인 반응은?", a: ["화가 치밀어 즉시 따진다.", "참지만 표정이 굳어진다.", "무시하고 자리를 피한다.", "웃으며 상황을 나에게 유리하게 돌린다."], type: "mental" },
+            { q: "통장에 뜻밖의 100만 원이 입금되었다. 가장 먼저 드는 생각은?", a: ["평소 사고 싶던 옷/기기를 산다.", "일단 저축 통장에 넣는다.", "맛있는 것을 먹으러 간다.", "이 돈을 어떻게 200으로 불릴지 고민한다."], type: "money" },
+            { q: "중요한 비즈니스 미팅과 절친의 급한 술자리 요청이 겹쳤다.", a: ["의리가 중요하므로 친구에게 간다.", "고민하다가 친구를 선택한다.", "거짓 핑계를 대고 미팅을 간다.", "친구에게 솔직히 양해를 구하고 미팅에 집중한다."], type: "leverage" },
+            { q: "당신이 생각하는 진정한 '성공'의 척도는?", a: ["남들이 알아봐 주는 유명세", "가격표 안 보고 쇼핑하는 것", "타인에게 존경받는 인격", "내가 일하지 않아도 시스템이 돈을 벌어다 주는 자유"], type: "value" },
+            { q: "도저히 하기 싫은 단순 반복 업무가 주어졌다.", a: ["욕하면서 억지로 한다.", "마감 직전까지 미룬다.", "아무 생각 없이 빨리 끝낸다.", "아르바이트나 툴을 써서 남에게 맡긴다."], type: "leverage" },
+            { q: "처음 만난 사람을 파악할 때 가장 중요하게 보는 것은?", a: ["외모, 패션 센스", "예의 바른 태도", "직업이나 배경", "저 사람이 나에게 어떤 이득을 줄 수 있는가"], type: "insight" },
+            { q: "예상치 못한 위기로 재산의 절반을 잃었다.", a: ["멘탈이 나가서 며칠간 앓아눕는다.", "주변 사람들에게 하소연한다.", "술로 스트레스를 푼다.", "감정을 차단하고 복구 플랜 B를 짠다."], type: "mental" },
+            { q: "지인이 무리한 부탁을 했을 때 거절하는 스타일은?", a: ["미안해서 거절을 못 한다.", "빙빙 돌려서 애매하게 말한다.", "화를 내며 거절한다.", "정중하지만 단호하게 'No'라고 한다."], type: "social" },
+            { q: "나보다 못하다고 생각했던 친구가 대박이 났다.", a: ["운이 좋았겠지 깎아내린다.", "배가 아파서 우울해진다.", "축하해주지만 속은 쓰리다.", "그 친구의 성공 요인을 분석해 벤치마킹한다."], type: "insight" },
+            { q: "부자가 되기 위해 가장 필요 없는 감정은?", a: ["욕심", "불안함", "질투", "동정심"], type: "money" }
+        ];
+
+        let currentQ = 0;
+        let scores = { mental: 0, money: 0, leverage: 0, value: 0, insight: 0, social: 0 };
+
+        function startTest() {
+            document.getElementById('start-screen').style.display = 'none';
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            
+            if (currentQ >= questions.length) {
+                showResult();
+                return;
+            }
+
+            const q = questions[currentQ];
+            let html = `<div class="question-box active"><div class="question-text">Q${currentQ+1}. ${q.q}</div>`;
+            q.a.forEach((ans, idx) => {
+                html += `<button class="btn" onclick="nextQuestion('${q.type}', ${idx})">${ans}</button>`;
+            });
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function nextQuestion(type, idx) {
+            scores[type] += (idx + 1) * 25; 
+            currentQ++;
+            renderQuestion();
+        }
+
+        function analyzeType(scores) {
+            const maxKey = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+            const totalScore = Object.values(scores).reduce((a,b)=>a+b,0);
+            
+            if (totalScore < 350) return "awakener";
+            if (maxKey === 'mental' || maxKey === 'insight') return "strategist";
+            if (maxKey === 'money' || maxKey === 'leverage') return "capitalist";
+            if (maxKey === 'social' || maxKey === 'value') return "manipulator";
+            return "strategist";
+        }
+
+        const resultData = {
+            "strategist": {
+                title: "The Cold Strategist<br>(냉철한 전략가)",
+                tag: "#감정제거 #본질간파 #설계자",
+                desc: "당신은 감정을 '변수'로 취급합니다. 남들이 웃고 떠들 때 판 전체를 읽고 있는 당신은 부자들이 가장 선호하는 파트너이자, 가장 두려워하는 적입니다.",
+                weakness: "지나친 계산은 때로 단순한 신뢰를 무너뜨립니다. 가끔은 계산기를 내려놓고 '손해보는 척' 연기하는 스킬이 필요합니다.",
+                action: "당신은 이미 설계자입니다. 이제 직접 플레이하지 말고, 당신의 설계를 실행할 '말'을 구하십시오."
+            },
+            "capitalist": {
+                title: "The Ruthless Capitalist<br>(무자비한 자본가)",
+                tag: "#효율극대화 #레버리지 #ROI중독",
+                desc: "당신의 뇌 구조는 ROI(투자수익률)로 세팅되어 있습니다. 타인의 시간과 노동력을 이용하는 데 죄책감이 없으며, 뼛속까지 사업가 기질을 타고났습니다.",
+                weakness: "모든 인간관계를 거래로만 보면, 결정적인 위기 순간에 당신을 지켜줄 '진짜 내 편'이 없을 수 있습니다.",
+                action: "돈을 버는 법은 이미 알고 있습니다. 이제 시스템을 만드세요. 당신이 잠든 사이에도 돌아가는 파이프라인 구축에 집중하십시오."
+            },
+            "manipulator": {
+                title: "The Social Master<br>(처세의 제왕)",
+                tag: "#인맥활용 #여론조작 #정치력",
+                desc: "당신은 사람의 마음을 사는 법을 본능적으로 압니다. 적도 내 편으로 만들거나, 적어도 나를 공격하지 못하게 만드는 고도의 정치력을 가졌습니다.",
+                weakness: "가면을 너무 오래 쓰면 진짜 얼굴을 잊게 됩니다. 진정성 없는 관계는 모래성처럼 한순간에 무너질 수 있습니다.",
+                action: "인맥을 현금화하십시오. 단순히 아는 사람이 많은 게 아니라, 그들을 연결해 수수료를 챙기는 '브로커' 포지션을 선점하십시오."
+            },
+            "awakener": {
+                title: "The Sleeping Giant<br>(잠재된 거인)",
+                tag: "#성장가능성 #각성필요 #착한사람",
+                desc: "당신은 너무 착하거나 정직합니다. 자본주의 정글에서 '착함'은 무능함이 될 수 있습니다. 아직 부의 비정한 룰을 받아들이지 못하고 갈등하고 있습니다.",
+                weakness: "거절하지 못하는 성격, 남의 눈치를 보는 습관이 당신의 잠재력을 억누르고 있습니다.",
+                action: "지금 당장 '이기심'을 배우십시오. 내 몫을 챙기는 것은 나쁜 게 아니라 생존입니다. 멘탈 개조가 시급합니다."
+            }
+        };
+
+        function showResult() {
+            document.getElementById('quiz-container').style.display = 'none';
+            const resultBox = document.getElementById('result-screen');
+            resultBox.style.display = 'block';
+
+            const type = analyzeType(scores);
+            const data = resultData[type];
+
+            let resultHTML = `
+                <div class="result-type-title">${data.title}</div>
+                <div class="result-tag">${data.tag}</div>
+                
+                <div class="chart-wrapper">
+                    <canvas id="radarChart"></canvas>
+                </div>
+
+                <div class="analysis-module">
+                    <div class="module-header">PSYCHOLOGICAL ARCHITECTURE (심리 설계)</div>
+                    <div class="module-content">${data.desc}</div>
+                </div>
+
+                <div class="analysis-module">
+                    <div class="module-header">FATAL FLAW (치명적 약점)</div>
+                    <div class="module-content">${data.weakness}</div>
+                </div>
+
+                <div class="analysis-module" style="border:none;">
+                    <div class="module-header">ACTION PLAN (실행 지침)</div>
+                    <div class="module-content">${data.action}</div>
+                </div>
+
+                <div class="hidden-truth">
+                    <h3>⚠️ 3번째 금기: 관계의 레버리지</h3>
+                    <p>당신이 <strong>${type === 'capitalist' ? '시스템' : '사람'}</strong>을 완벽히 통제하려면 학교에서 배운 도덕관념을 버려야 합니다.</p>
+                    <p style="margin-top:10px;">부자들이 절대 말해주지 않는 <strong>'합법적으로 사람을 소유하는 기술'</strong>...</p>
+                    <a href="#" class="cta-link" onclick="alert('영상에서 확인하세요! (링크 연결)'); return false;">🔒 SECRET REPORT 확인하기</a>
+                </div>
+                
+                <button class="btn" style="margin-top:20px; text-align:center;" onclick="location.reload()">🔄 다시 테스트하기</button>
+            `;
+
+            resultBox.innerHTML = resultHTML;
+
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['멘탈', '재무', '레버리지', '가치관', '통찰력', '처세'],
+                    datasets: [{
+                        label: 'Wealth DNA',
+                        data: [scores.mental, scores.money, scores.leverage, scores.value, scores.insight, scores.social],
+                        backgroundColor: 'rgba(241, 196, 15, 0.2)',
+                        borderColor: '#f1c40f',
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#f1c40f',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#333' },
+                            grid: { color: '#333' },
+                            pointLabels: { color: '#bbb', font: { size: 12, family: 'Noto Sans KR' } },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false, backdropColor: 'transparent' }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
